@@ -34,7 +34,35 @@ go build
 
 ## Installing
 
+Instructions are always available at [https://godin.bdrogo.xyz](https://godin.bdrogo.xyz)
+
+Add APT or RPM repository:
+
+```
+curl -fsSL https://godin.bdrogo.xyz/godin-archive-keyring.gpg \
+  | sudo tee /usr/share/keyrings/godin-archive-keyring.gpg > /dev/null
+
+echo "deb [signed-by=/usr/share/keyrings/godin-archive-keyring.gpg] \
+https://godin.bdrogo.xyz/deb stable main" \
+  | sudo tee /etc/apt/sources.list.d/godin.list
+
+sudo apt update
+```
+
+```
+sudo tee /etc/yum.repos.d/godin.repo > /dev/null <<'EOF'
+[godin]
+name=GOdin
+baseurl=https://godin.bdrogo.xyz/rpm/stable
+enabled=1
+gpgcheck=1
+gpgkey=https://godin.bdrogo.xyz/godin.asc
+EOF
+```
+
 ### Server
+
+Install `godin-server` package.
 
 Godin server requires PostgreSQL database, prefferably version 13 and up. You can create the database with commands provided below:
 
@@ -64,7 +92,7 @@ If you require HTTPS or more advanced setup it is currently suggested you use re
 
 ### Client
 
-Place client script in your desired bin directory and call it periodically (using CRON or other mechanisms).
+Install `godin-client` package
 
 You can modify settings in `/etc/godin/godin-client.conf`. The settings are loaded via sourcing, so do not place whitespace in between `=` signs.
 
